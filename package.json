@@ -1,0 +1,27 @@
+{
+  "name": "@plasmerhq/packages",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Plasmer shared packages workspace",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"@plasmerhq/*\" run build",
+    "typecheck": "pnpm -r --filter \"@plasmerhq/*\" run typecheck",
+    "lint": "pnpm -r --filter \"@plasmerhq/*\" run lint",
+    "test": "pnpm -r --filter \"@plasmerhq/*\" run test",
+    "clean": "pnpm -r --filter \"@plasmerhq/*\" run clean",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.28.1",
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
